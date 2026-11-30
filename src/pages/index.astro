@@ -3,14 +3,17 @@ import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import Socials from "@/components/Socials.astro";
-import LinkButton from "@/components/LinkButton.astro";
-import Card from "@/components/Card.astro";
 import getSortedPosts from "@/utils/getSortedPosts";
-import IconRss from "@/assets/icons/IconRss.svg";
-import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import { SITE } from "@/config";
-import { SOCIALS } from "@/constants";
+import { getPath } from "@/utils/getPath";
+import { slugifyStr } from "@/utils/slugify";
+
+const dateFormatter = new Intl.DateTimeFormat("zh-CN", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: SITE.timezone,
+});
 
 const posts = await getCollection("blog");
 
@@ -22,87 +25,59 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 <Layout>
   <Header />
   <main id="main-content" data-layout="index" class="app-layout">
-    <section id="hero" class:list={["pt-8 pb-6", "border-b border-border"]}>
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        欢迎来到我的博客 👋
+    <section aria-labelledby="intro-heading" class="pt-14 pb-12 sm:pt-20 sm:pb-16">
+      <h1 id="intro-heading" class="text-4xl font-semibold tracking-tight sm:text-5xl">
+        你好，我是 woodli
       </h1>
-      <a
-        target="_blank"
-        href="/rss.xml"
-        class="inline-block"
-        aria-label="rss feed"
-        title="RSS Feed"
-      >
-        <IconRss
-          width={20}
-          height={20}
-          class="scale-125 stroke-accent stroke-3 rtl:-rotate-90"
-        />
-        <span class="sr-only">RSS Feed</span>
-      </a>
-
-      <p>
-        这里是 woodli 的个人博客，记录技术笔记、旅行见闻、阅读心得和一些想法。
-        主要分享 Java、Go 等技术内容，以及生活中的点滴感悟。
+      <p class="mt-5 leading-8 text-foreground/75">
+        写 Java、Go 和技术笔记，也记录旅行、阅读和生活。
       </p>
-      <p class="mt-2">
-        欢迎阅读博客文章或访问我的
-        <LinkButton
-          class="underline decoration-dashed underline-offset-4 hover:text-accent"
-          href="https://github.com/lzwcyd"
-        >
-          GitHub
-        </LinkButton> 了解更多。
-      </p>
-      {
-        // only display if at least one social link is enabled
-        SOCIALS.length > 0 && (
-          <div class="mt-4 flex max-sm:flex-col sm:items-center">
-            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">Social Links:</div>
-            <Socials />
-          </div>
-        )
-      }
+      <nav aria-label="订阅与个人链接" class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <a class="underline underline-offset-4 hover:text-accent" href="https://github.com/lzwcyd">GitHub</a>
+        <a class="underline underline-offset-4 hover:text-accent" href="/rss.xml">RSS</a>
+      </nav>
     </section>
 
     {
-      featuredPosts.length > 0 && (
-        <section
-          id="featured"
-          class:list={[
-            "pt-12 pb-6",
-            { "border-b border-border": recentPosts.length > 0 },
-          ]}
-        >
-          <h2 class="text-2xl font-semibold tracking-wide">Featured</h2>
-          <ul>
-            {featuredPosts.map(data => (
-              <Card variant="h3" {...data} />
+      [
+        { id: "featured", title: "精选文章", entries: featuredPosts },
+        { id: "recent-posts", title: "最近文章", entries: recentPosts.slice(0, SITE.postPerIndex) },
+      ].filter(({ entries }) => entries.length > 0).map(({ id, title, entries }) => (
+        <section id={id} aria-labelledby={`${id}-heading`} class="mb-10">
+          <h2 id={`${id}-heading`} class="mb-4 text-sm font-semibold tracking-wide text-foreground/75">
+            {title}
+          </h2>
+          <ul class="divide-y divide-foreground/15 border-y border-foreground/15">
+            {entries.map(({ id, data, filePath }) => (
+              <li>
+                <a
+                  href={getPath(id, filePath)}
+                  class="group grid gap-x-6 gap-y-1 py-3.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline"
+                >
+                  <span
+                    class="font-medium leading-7 underline-offset-4 group-hover:underline group-focus-visible:underline"
+                    style={{ viewTransitionName: slugifyStr(data.title.replaceAll(".", "-")) }}
+                  >
+                    {data.title}
+                  </span>
+                  <time
+                    datetime={data.pubDatetime.toISOString()}
+                    class="text-sm text-foreground/70 tabular-nums"
+                  >
+                    {dateFormatter.format(data.pubDatetime)}
+                  </time>
+                </a>
+              </li>
             ))}
           </ul>
         </section>
-      )
+      ))
     }
 
-    {
-      recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">Recent Posts</h2>
-          <ul>
-            {recentPosts.map(
-              (data, index) =>
-                index < SITE.postPerIndex && <Card variant="h3" {...data} />
-            )}
-          </ul>
-        </section>
-      )
-    }
-
-    <div class="my-8 text-center">
-      <LinkButton href="/posts/">
-        All Posts
-        <IconArrowRight class="inline-block rtl:-rotate-180" />
-      </LinkButton>
+    <div class="mt-2 mb-12">
+      <a class="text-sm font-medium underline underline-offset-4 hover:text-accent" href="/posts/">
+        查看全部文章 <span aria-hidden="true">→</span>
+      </a>
     </div>
   </main>
   <Footer />
