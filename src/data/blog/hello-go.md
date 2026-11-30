@@ -1,7 +1,7 @@
 ---
 author: woodli
 pubDatetime: 2024-01-01T00:00:00Z
-modDatetime: 
+modDatetime:
 title: "Go 语言入门"
 slug: hello-go
 featured: false
@@ -42,11 +42,11 @@ Go 的 goroutine 和 channel 使得并发编程变得简单。
 ```go
 func main() {
     ch := make(chan string)
-    
+
     go func() {
         ch <- "Hello from goroutine"
     }()
-    
+
     msg := <-ch
     fmt.Println(msg)
 }

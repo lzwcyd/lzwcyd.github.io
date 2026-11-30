@@ -16,7 +16,7 @@
     "@astrojs/rss": "^4.0.14",
     "@astrojs/sitemap": "^3.6.0",
     "@resvg/resvg-js": "^2.6.2",
-    "@tailwindcss/vite": "^4.1.18",
+    "@tailwindcss/postcss": "^4.1.18",
     "astro": "^6.3.3",
     "dayjs": "^1.11.19",
     "lodash.kebabcase": "^4.1.1",
@@ -43,5 +43,11 @@
     "prettier-plugin-tailwindcss": "^0.7.2",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.51.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "shiki": "^4.6.0",
+      "postcss": "^8.5.34"
+    }
   }
 }

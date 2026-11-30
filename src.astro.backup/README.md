@@ -1,7 +1,6 @@
 ---
 home: true
 lang: zh-CN
-
 ---
 
 ## [Java](/java/)
