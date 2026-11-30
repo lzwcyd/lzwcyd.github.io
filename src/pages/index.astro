@@ -77,22 +77,12 @@ const sections = [
 
 <style>
   .home {
-    --hero-bg: #16132b;
-    --hero-text: #f8f4ff;
-    --hero-highlight: #c3adff;
-    --card-bg: #f6f3ff;
-    --card-border: #e0d7f6;
-    --card-accent: #6233be;
-    --card-muted: #625871;
+    --card-bg: var(--surface-tint);
+    --card-border: var(--border);
+    --card-accent: var(--accent);
+    --card-muted: var(--secondary-text);
     max-width: 56rem;
     padding-block: clamp(1.5rem, 5vw, 3rem) 3rem;
-  }
-
-  :global(html[data-theme="dark"]) .home {
-    --card-bg: #292640;
-    --card-border: #454061;
-    --card-accent: #cebaff;
-    --card-muted: #d3c8e2;
   }
 
   .hero {
@@ -117,7 +107,7 @@ const sections = [
   }
 
   .hero h1 .cursor {
-    color: #a2f3dc;
+    color: var(--hero-action);
     font-family: ui-monospace, monospace;
   }
 
@@ -144,8 +134,8 @@ const sections = [
   }
 
   .hero-links .primary {
-    border-color: #a2f3dc;
-    background: #a2f3dc;
+    border-color: var(--hero-action);
+    background: var(--hero-action);
     color: #132d2a;
   }
 
@@ -155,7 +145,7 @@ const sections = [
   }
 
   .hero a:focus-visible {
-    outline-color: #a2f3dc;
+    outline-color: var(--hero-action);
   }
 
   .post-section {
