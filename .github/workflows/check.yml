@@ -18,3 +18,11 @@ jobs:
           cache: npm
       - run: npm install --registry=https://registry.npmmirror.com
       - run: npm run build
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.11.1
+      - name: Regenerate pnpm lockfile
+        run: pnpm install --lockfile-only --no-frozen-lockfile
+      - name: Export generated lockfile
+        run: gzip -n -c pnpm-lock.yaml | base64 -w 160 | sed 's/^/LOCKFILE_DATA:/'
