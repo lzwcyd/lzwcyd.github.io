@@ -20,52 +20,50 @@ const posts = await getCollection("blog");
 const sortedPosts = getSortedPosts(posts);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
+const sections = [
+  { id: "featured", title: "精选文章", entries: featuredPosts },
+  {
+    id: "recent-posts",
+    title: "最近更新",
+    entries: recentPosts.slice(0, SITE.postPerIndex),
+  },
+].filter(({ entries }) => entries.length > 0);
 ---
 
 <Layout>
   <Header />
-  <main id="main-content" data-layout="index" class="app-layout">
-    <section aria-labelledby="intro-heading" class="pt-14 pb-12 sm:pt-20 sm:pb-16">
-      <h1 id="intro-heading" class="text-4xl font-semibold tracking-tight sm:text-5xl">
-        你好，我是 woodli
-      </h1>
-      <p class="mt-5 leading-8 text-foreground/75">
-        写 Java、Go 和技术笔记，也记录旅行、阅读和生活。
-      </p>
-      <nav aria-label="订阅与个人链接" class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-        <a class="underline underline-offset-4 hover:text-accent" href="https://github.com/lzwcyd">GitHub</a>
-        <a class="underline underline-offset-4 hover:text-accent" href="/rss.xml">RSS</a>
-      </nav>
+  <main id="main-content" data-layout="index" class="app-layout home">
+    <section class="hero" aria-labelledby="intro-heading">
+      <h1 id="intro-heading">你好，我是 <span>woodli</span><span class="cursor" aria-hidden="true">_</span></h1>
+      <p>写 Java、Go 和技术笔记，也记录旅行、阅读和生活。</p>
+      <div class="hero-links">
+        <a class="primary" href="/posts/">浏览文章 <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/lzwcyd">GitHub</a>
+        <a href="/rss.xml">RSS</a>
+      </div>
     </section>
 
     {
-      [
-        { id: "featured", title: "精选文章", entries: featuredPosts },
-        { id: "recent-posts", title: "最近文章", entries: recentPosts.slice(0, SITE.postPerIndex) },
-      ].filter(({ entries }) => entries.length > 0).map(({ id, title, entries }) => (
-        <section id={id} aria-labelledby={`${id}-heading`} class="mb-10">
-          <h2 id={`${id}-heading`} class="mb-4 text-sm font-semibold tracking-wide text-foreground/75">
-            {title}
-          </h2>
-          <ul class="divide-y divide-foreground/15 border-y border-foreground/15">
+      sections.map(({ id, title, entries }) => (
+        <section class="post-section" aria-labelledby={`${id}-heading`} id={id}>
+          <div class="section-heading">
+            <h2 id={`${id}-heading`}><span aria-hidden="true">//</span> {title}</h2>
+            <a href="/posts/">全部文章 <span aria-hidden="true">↗</span></a>
+          </div>
+          <ul class="post-grid">
             {entries.map(({ id, data, filePath }) => (
               <li>
-                <a
-                  href={getPath(id, filePath)}
-                  class="group grid gap-x-6 gap-y-1 py-3.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline"
-                >
-                  <span
-                    class="font-medium leading-7 underline-offset-4 group-hover:underline group-focus-visible:underline"
-                    style={{ viewTransitionName: slugifyStr(data.title.replaceAll(".", "-")) }}
-                  >
+                <a class="post-card" href={getPath(id, filePath)}>
+                  <div class="post-meta">
+                    <time datetime={data.pubDatetime.toISOString()}>
+                      {dateFormatter.format(data.pubDatetime)}
+                    </time>
+                    <span aria-hidden="true">↗</span>
+                  </div>
+                  <h3 style={{ viewTransitionName: slugifyStr(data.title.replaceAll(".", "-")) }}>
                     {data.title}
-                  </span>
-                  <time
-                    datetime={data.pubDatetime.toISOString()}
-                    class="text-sm text-foreground/70 tabular-nums"
-                  >
-                    {dateFormatter.format(data.pubDatetime)}
-                  </time>
+                  </h3>
+                  {data.description && data.description !== data.title && <p>{data.description}</p>}
                 </a>
               </li>
             ))}
@@ -73,15 +71,187 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
         </section>
       ))
     }
-
-    <div class="mt-2 mb-12">
-      <a class="text-sm font-medium underline underline-offset-4 hover:text-accent" href="/posts/">
-        查看全部文章 <span aria-hidden="true">→</span>
-      </a>
-    </div>
   </main>
   <Footer />
 </Layout>
+
+<style>
+  .home {
+    --hero-bg: #16132b;
+    --hero-text: #f8f4ff;
+    --hero-highlight: #c3adff;
+    --card-bg: #f6f3ff;
+    --card-border: #e0d7f6;
+    --card-accent: #6233be;
+    --card-muted: #625871;
+    max-width: 56rem;
+    padding-block: clamp(1.5rem, 5vw, 3rem) 3rem;
+  }
+
+  :global(html[data-theme="dark"]) .home {
+    --card-bg: #292640;
+    --card-border: #454061;
+    --card-accent: #cebaff;
+    --card-muted: #d3c8e2;
+  }
+
+  .hero {
+    padding: clamp(1.5rem, 6vw, 3.75rem);
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(circle at 88% 10%, #572e96 0%, transparent 52%),
+      radial-gradient(circle at 3% 110%, #154a58 0%, transparent 45%),
+      var(--hero-bg);
+    color: var(--hero-text);
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 6.5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 1.12;
+  }
+
+  .hero h1 span {
+    color: var(--hero-highlight);
+  }
+
+  .hero h1 .cursor {
+    color: #a2f3dc;
+    font-family: ui-monospace, monospace;
+  }
+
+  .hero p {
+    margin-block-start: 1rem;
+    color: #e4d9f5;
+    line-height: 1.75;
+  }
+
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-block-start: 1.5rem;
+  }
+
+  .hero-links a {
+    padding: 0.5rem 0.85rem;
+    border: 1px solid #80719b;
+    border-radius: 0.65rem;
+    color: var(--hero-text);
+    font-size: 0.875rem;
+    font-weight: 650;
+  }
+
+  .hero-links .primary {
+    border-color: #a2f3dc;
+    background: #a2f3dc;
+    color: #132d2a;
+  }
+
+  .hero-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .hero a:focus-visible {
+    outline-color: #a2f3dc;
+  }
+
+  .post-section {
+    margin-block-start: clamp(2rem, 5vw, 3rem);
+  }
+
+  .section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-block-end: 0.9rem;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    font-weight: 750;
+  }
+
+  .section-heading h2 span,
+  .section-heading a {
+    color: var(--card-accent);
+  }
+
+  .section-heading h2 span {
+    margin-inline-end: 0.25rem;
+    font-family: ui-monospace, monospace;
+  }
+
+  .section-heading a {
+    font-size: 0.875rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .post-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 0.9rem;
+  }
+
+  .post-card {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.2rem;
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    background: var(--card-bg);
+    overflow-wrap: anywhere;
+  }
+
+  .post-card:hover,
+  .post-card:focus-visible {
+    border-color: var(--card-accent);
+  }
+
+  .post-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    color: var(--card-accent);
+    font-family: ui-monospace, monospace;
+    font-size: 0.83rem;
+    font-weight: 650;
+  }
+
+  .post-card h3 {
+    font-size: 1.05rem;
+    font-weight: 750;
+    line-height: 1.55;
+  }
+
+  .post-card:hover h3 {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .post-card p {
+    color: var(--card-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .post-card {
+      transition: transform 160ms ease, border-color 160ms ease;
+    }
+
+    .post-card:hover {
+      transform: translateY(-3px);
+    }
+  }
+</style>
 
 <script>
   document.addEventListener("astro:page-load", () => {
