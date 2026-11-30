@@ -1,4 +1,4 @@
-import { defineConfig, envField, fontProviders } from "astro/config";
+import { defineConfig, envField } from "astro/config";
 import tailwindcss from "@tailwindcss/postcss";
 import sitemap from "@astrojs/sitemap";
 import remarkToc from "remark-toc";
@@ -54,18 +54,5 @@ export default defineConfig({
         optional: true,
       }),
     },
-  },
-  experimental: {
-    // 注释掉Google字体配置，避免网络连接问题
-    // fonts: [
-    //   {
-    //     name: "Google Sans Code",
-    //     cssVariable: "--font-google-sans-code",
-    //     provider: fontProviders.google(),
-    //     fallbacks: ["monospace"],
-    //     weights: [300, 400, 500, 600, 700],
-    //     styles: ["normal", "italic"],
-    //   },
-    // ],
   },
 });
