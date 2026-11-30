@@ -4,6 +4,7 @@ pubDate: 2024-01-01
 ---
 
 ------------------------------------------------------------</p>
+
   <p>注意：如果 ${hostName} 在本地网络打不开（中国移动用户注意）</p>
   <p>客户端选项的伪装域名(host)必须改为你在CF解析完成的自定义域名</p>
   <p>---------------------------------------------------------------</p>
@@ -101,14 +102,14 @@ pubDate: 2024-01-01
 
 - 点击 **保存并部署** 切记uuid要记录下来
 - 回到workers 和 Pages中，点击你刚刚创建的Worker ，点击添加自定义域
-![](https://img.woodli.io/img/202402011733419.png)
-输入你自定义的域名地址，例如，chatgpt-proxy.test.online, test.online为你之前添加进入cloudflare的域名
-![](https://img.woodli.io/img/202402011734246.png)
-点击添加自定义域，等待1-3分钟
-访问你刚刚的自定义域名地址+"/"+uuid, 例如：https://chatgpt-proxy.test.online/77a571fb-4fd2-4b37-8596-1b7d9728bb5c
-内容如下：
-![](https://img.woodli.io/img/202402011737516.png)
-复制 vless://开头的文本
+  ![](https://img.woodli.io/img/202402011733419.png)
+  输入你自定义的域名地址，例如，chatgpt-proxy.test.online, test.online为你之前添加进入cloudflare的域名
+  ![](https://img.woodli.io/img/202402011734246.png)
+  点击添加自定义域，等待1-3分钟
+  访问你刚刚的自定义域名地址+"/"+uuid, 例如：https://chatgpt-proxy.test.online/77a571fb-4fd2-4b37-8596-1b7d9728bb5c
+  内容如下：
+  ![](https://img.woodli.io/img/202402011737516.png)
+  复制 vless://开头的文本
 
 ### 1.4 下载v2rayN
 

@@ -33,11 +33,11 @@ Go 的 goroutine 和 channel 使得并发编程变得简单。
 ```go
 func main() {
     ch := make(chan string)
-    
+
     go func() {
         ch <- "Hello from goroutine"
     }()
-    
+
     msg := <-ch
     fmt.Println(msg)
 }

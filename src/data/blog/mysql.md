@@ -1,7 +1,7 @@
 ---
 author: woodli
 pubDatetime: 2024-01-01T00:00:00Z
-modDatetime: 
+modDatetime:
 title: "MySQL"
 slug: mysql
 featured: false

@@ -1,7 +1,7 @@
 ---
 author: woodli
 pubDatetime: 2024-01-01T00:00:00Z
-modDatetime: 
+modDatetime:
 title: "SpringBoot项目实现不停机更新"
 slug: springboot1
 featured: false
@@ -15,8 +15,8 @@ description: "SpringBoot项目实现不停机更新"
 # SpringBoot项目实现不停机更新
 
 ## 思路
-通过Nginx的负载均衡策略实现不停机方案
 
+通过Nginx的负载均衡策略实现不停机方案
 
 ## 行动
 
@@ -62,7 +62,6 @@ public class TestController {
 
 1. 配置Nginx
 
-
 ```xml
 location /xx {
             proxy_read_timeout 600;
@@ -79,6 +78,7 @@ upstream xx_manage {
     server 127.0.0.1:8081;
 }
 ```
+
 2. 启用备用服务
 
    ```shell
@@ -89,9 +89,8 @@ upstream xx_manage {
 
    会轮询返回8080和8081服务的结果
 
-
 3. 更新主服务
-    先停止主服务，此时访问http://localhost/test，会自动切换成8081服务，此时保证了服务不会中断。
-    然后启动新的主服务。
+   先停止主服务，此时访问http://localhost/test，会自动切换成8081服务，此时保证了服务不会中断。
+   然后启动新的主服务。
 4. 停用备用服务
-    然后停止备用服务，此时访问http://localhost/test，会自动切换成8080服务。
+   然后停止备用服务，此时访问http://localhost/test，会自动切换成8080服务。

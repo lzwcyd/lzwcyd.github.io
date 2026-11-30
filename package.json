@@ -43,5 +43,11 @@
     "prettier-plugin-tailwindcss": "^0.7.2",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.51.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "shiki": "^4.6.0",
+      "postcss": "^8.5.34"
+    }
   }
 }
